@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+
+  <div class="container">
+    <h1>Loan Approval Result</h1>
+
+    <!-- Verdict card -->
+    <div class="verdict-card {{ 'approved' if result == 'Approved' else 'rejected' }}">
+      <div class="verdict-icon">{{ '✅' if result == 'Approved' else '❌' }}</div>
+      <div class="verdict-text">{{ result }}</div>
+      <div class="confidence">Confidence: <strong>{{ confidence }}%</strong></div>
+    </div>
+
+    <!-- Risk factors (only on rejection) -->
+    {% if result == 'Rejected' and risk_factors %}
+    <div class="risk-box">
+      <h3>⚠️ Key Risk Factors</h3>
+      <ul>
+        {% for r in risk_factors %}
+        <li>{{ r }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <!-- Application summary -->
+    {% if inputs %}
+    <div class="summary-card">
+      <h3>📋 Application Summary</h3>
+      <div class="summary-grid">
+        {% for label, value in inputs.items() %}
+        <div class="summary-row">
+          <span class="summary-label">{{ label }}</span>
+          <span class="summary-value">{{ value }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="btn-row centered">
+      <a href="/" class="btn-link">← New Application</a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
